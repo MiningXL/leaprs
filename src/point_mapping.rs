@@ -23,12 +23,12 @@ impl Deref for PointMapping {
 impl PointMapping {
     /// Allocate a LEAP_POINT_MAPPING with more data contiguous to it.
     /// Unsafe: inner struct is uninitialized
-    pub(crate) unsafe fn new_uninitialized(point_mapping_size: u64) -> Self {
+    pub(crate) unsafe fn new_uninitialized(point_mapping_size: u64) -> Self { unsafe {
         let trailing_size = point_mapping_size as usize - std::mem::size_of::<LEAP_POINT_MAPPING>();
         Self {
             handle: SizedWithTrailingData::allocate(std::mem::zeroed(), trailing_size),
         }
-    }
+    }}
 
     #[doc = " The 3D points being mapped. @since 4.0.0"]
     pub fn points(&self) -> Vec<LeapVectorRef> {

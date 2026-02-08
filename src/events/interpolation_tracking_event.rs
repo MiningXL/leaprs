@@ -10,14 +10,14 @@ pub struct InterpolationTrackingEvent(pub(crate) Box<SizedWithTrailingData<LEAP_
 impl InterpolationTrackingEvent {
     /// Allocate a LEAP_TRACKING_EVENT with more data contiguous to it.
     /// Unsafe: inner struct is uninitialized
-    pub(crate) unsafe fn new_uninitialized(requested_frame_size: u64) -> Self {
+    pub(crate) unsafe fn new_uninitialized(requested_frame_size: u64) -> Self { unsafe {
         let trailing_size =
             requested_frame_size as usize - std::mem::size_of::<LEAP_TRACKING_EVENT>();
         Self(SizedWithTrailingData::allocate(
             std::mem::zeroed(),
             trailing_size,
         ))
-    }
+    }}
 
     #[doc = " A universal frame identification header. @since 3.0.0"]
     pub fn info(&self) -> FrameHeaderRef {

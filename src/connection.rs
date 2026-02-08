@@ -1001,11 +1001,11 @@ mod tests {
                 EventRef::ConfigResponse(c) => {
                     if c.requestID != request_id {
                         None
-                    } else if let Variant::Boolean(robust_mode_enabled) = c.value() {
+                    } else { match c.value() { Variant::Boolean(robust_mode_enabled) => {
                         Some(robust_mode_enabled)
-                    } else {
+                    } _ => {
                         panic!("Type mismatch for the configuration value.")
-                    }
+                    }}}
                 }
                 _ => None,
             })
